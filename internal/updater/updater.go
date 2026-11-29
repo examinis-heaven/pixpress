@@ -56,7 +56,7 @@ func CleanupOldBinary() {
 	_ = os.Remove(exePath + ".old")
 }
 
-// Check memeriksa rilis terbaru di GitHub untuk binary tertentu ("compres-foto-cli" atau "compres-foto-gui").
+// Check memeriksa rilis terbaru di GitHub untuk binary tertentu ("pixpress-cli" atau "pixpress-gui").
 func Check(currentVersion, binaryBaseName string) (*ReleaseInfo, error) {
 	url := fmt.Sprintf("https://api.github.com/repos/%s/releases/latest", DefaultRepo)
 	client := &http.Client{Timeout: 15 * time.Second}

@@ -2,9 +2,14 @@ $ErrorActionPreference = "Stop"
 
 Write-Host "==> Memeriksa compiler Go..." -ForegroundColor Cyan
 if (-not (Get-Command go -ErrorAction SilentlyContinue)) {
-    Write-Host "Compiler Go belum terpasang. Install terlebih dahulu dengan:" -ForegroundColor Red
-    Write-Host "  winget install GoLang.Go" -ForegroundColor Yellow
-    exit 1
+    $defaultGoBin = "C:\Program Files\Go\bin"
+    if (Test-Path (Join-Path $defaultGoBin "go.exe")) {
+        $env:Path = "$defaultGoBin;$env:Path"
+    } else {
+        Write-Host "Compiler Go belum terpasang. Install terlebih dahulu dengan:" -ForegroundColor Red
+        Write-Host "  winget install GoLang.Go" -ForegroundColor Yellow
+        exit 1
+    }
 }
 
 $env:CGO_ENABLED = "0"
