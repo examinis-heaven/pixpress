@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"compres-foto/internal/converter"
-	"compres-foto/internal/runner"
-	"compres-foto/internal/updater"
+	"pixpress/internal/converter"
+	"pixpress/internal/runner"
+	"pixpress/internal/updater"
 )
 
 const appVersion = "0.0.1"
@@ -58,13 +58,13 @@ func main() {
 	flag.BoolVar(&showFormats, "formats", false, "Tampilkan daftar lengkap format input & output yang didukung")
 	flag.BoolVar(&showVersion, "version", false, "Tampilkan versi program")
 	flag.BoolVar(&checkUpdate, "check-update", false, "Periksa apakah ada versi terbaru di GitHub")
-	flag.BoolVar(&applyUpdate, "update", false, "Unduh & perbarui compres-foto-cli otomatis dari GitHub Releases")
+	flag.BoolVar(&applyUpdate, "update", false, "Unduh & perbarui pixpress-cli otomatis dari GitHub Releases")
 
 	flag.Usage = printUsage
 	flag.Parse()
 
 	if showVersion {
-		fmt.Printf("compres-foto-cli v%s\n", appVersion)
+		fmt.Printf("pixpress-cli v%s\n", appVersion)
 		return
 	}
 
@@ -151,7 +151,7 @@ func absInt64(v int64) int64 {
 
 func handleUpdate(doApply bool) {
 	fmt.Printf("Memeriksa update dari github.com/%s ...\n", updater.DefaultRepo)
-	info, err := updater.Check(appVersion, "compres-foto-cli")
+	info, err := updater.Check(appVersion, "pixpress-cli")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Gagal memeriksa update: %v\n", err)
 		os.Exit(1)
@@ -207,34 +207,38 @@ func printSupportedFormats() {
 }
 
 func printUsage() {
-	fmt.Printf(`compres-foto-cli v%s — CLI Compress & Convert Foto Lengkap (15 Format Gambar)
+	fmt.Printf(`pixpress-cli v%s — CLI Compress & Convert Foto Lengkap (15 Format Gambar)
 
 Penggunaan:
-  compres-foto-cli [opsi] -i <file_atau_folder>
-  compres-foto-cli [opsi] <file_atau_folder>
+  pixpress-cli [opsi] -i <file_atau_folder>
+  pixpress-cli [opsi] <file_atau_folder>
 
 Contoh:
   # Kompres 1 foto dengan kualitas 75 (format tetap sama)
-  compres-foto-cli -i foto.jpg -q 75
+  pixpress-cli -i foto.jpg -q 75
 
   # Convert PNG ke AVIF (kualitas 65, effort 7)
-  compres-foto-cli -i gambar.png -f avif -q 65 -effort 7
+  pixpress-cli -i gambar.png -f avif -q 65 -effort 7
 
   # Convert ke WebP secara cepat (otomatis deteksi format dari ekstensi -o)
-  compres-foto-cli -i foto.png -o hasil.webp -q 80
+  pixpress-cli -i foto.png -o hasil.webp -q 80
 
   # Convert ke JPEG XL (JXL) lossless
-  compres-foto-cli -i foto.png -f jxl -lossless
+  pixpress-cli -i foto.png -f jxl -lossless
 
   # Convert ke Windows Icon (ICO) atau QOI / TGA / TIFF / PPM
-  compres-foto-cli -i logo.png -f ico
-  compres-foto-cli -i tekstur.png -f tga
+  pixpress-cli -i logo.png -f ico
+  pixpress-cli -i tekstur.png -f tga
 
   # Batch convert seluruh folder (+ subfolder) ke AVIF & resize lebar maks 1920px
-  compres-foto-cli -i ./koleksi-foto -o ./hasil-avif -f avif -q 70 -width 1920 -r
+  pixpress-cli -i ./koleksi-foto -o ./hasil-avif -f avif -q 70 -width 1920 -r
 
   # Lihat tabel lengkap 15 format yang didukung
-  compres-foto-cli -formats
+  pixpress-cli -formats
+
+  # Cek & perbarui versi otomatis dari GitHub
+  pixpress-cli -check-update
+  pixpress-cli -update
 
 Opsi:
 `, appVersion)

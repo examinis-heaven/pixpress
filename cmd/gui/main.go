@@ -25,8 +25,8 @@ import (
 	"syscall"
 	"time"
 
-	"compres-foto/internal/converter"
-	"compres-foto/internal/updater"
+	"pixpress/internal/converter"
+	"pixpress/internal/updater"
 )
 
 const appVersion = "0.0.1"
@@ -251,7 +251,7 @@ func main() {
 		}
 		_ = zw.Close()
 
-		zipName := fmt.Sprintf("compres-foto_%s.zip", time.Now().Format("20060102_150405"))
+		zipName := fmt.Sprintf("pixpress_%s.zip", time.Now().Format("20060102_150405"))
 		w.Header().Set("Content-Type", "application/zip")
 		w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%q", zipName))
 		w.Header().Set("Content-Length", strconv.Itoa(buf.Len()))
@@ -264,7 +264,7 @@ func main() {
 	})
 
 	mux.HandleFunc("/api/update/check", func(w http.ResponseWriter, r *http.Request) {
-		info, err := updater.Check(appVersion, "compres-foto-gui")
+		info, err := updater.Check(appVersion, "pixpress-gui")
 		if err != nil {
 			writeJSON(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
 			return
@@ -277,7 +277,7 @@ func main() {
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "metode harus POST"})
 			return
 		}
-		info, err := updater.Check(appVersion, "compres-foto-gui")
+		info, err := updater.Check(appVersion, "pixpress-gui")
 		if err != nil {
 			writeJSON(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
 			return
@@ -311,7 +311,7 @@ func main() {
 
 	srv = &http.Server{Handler: mux}
 
-	fmt.Printf("compres-foto-gui v%s berjalan di %s\n", appVersion, url)
+	fmt.Printf("pixpress-gui v%s berjalan di %s\n", appVersion, url)
 	fmt.Println("Tekan Ctrl+C untuk menutup aplikasi.")
 
 	if !noBrowser {

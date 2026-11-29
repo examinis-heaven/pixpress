@@ -14,12 +14,12 @@ Write-Host "==> Mengunduh dependency (go mod tidy)..." -ForegroundColor Cyan
 go mod tidy
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "==> Build Versi CLI (dist\compres-foto-cli.exe)..." -ForegroundColor Cyan
-go build -ldflags="-s -w" -o "dist\compres-foto-cli.exe" ./cmd/cli
+Write-Host "==> Build Versi CLI (dist\pixpress-cli.exe)..." -ForegroundColor Cyan
+go build -ldflags="-s -w" -o "dist\pixpress-cli.exe" ./cmd/cli
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "==> Build Versi GUI (dist\compres-foto-gui.exe)..." -ForegroundColor Cyan
-go build -ldflags="-s -w -H windowsgui" -o "dist\compres-foto-gui.exe" ./cmd/gui
+Write-Host "==> Build Versi GUI (dist\pixpress-gui.exe)..." -ForegroundColor Cyan
+go build -ldflags="-s -w -H windowsgui" -o "dist\pixpress-gui.exe" ./cmd/gui
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host ""

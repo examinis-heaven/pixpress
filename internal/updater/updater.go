@@ -16,7 +16,7 @@ import (
 
 const (
 	// DefaultRepo adalah repository GitHub sumber rilis auto-updater.
-	DefaultRepo = "examinis-heaven/compres-foto"
+	DefaultRepo = "examinis-heaven/pixpress"
 )
 
 // ReleaseInfo menyimpan hasil pengecekan versi terbaru dari GitHub Releases.
@@ -139,7 +139,7 @@ func Apply(downloadURL string) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "compres-foto-updater")
+	req.Header.Set("User-Agent", "pixpress-updater")
 
 	resp, err := client.Do(req)
 	if err != nil {

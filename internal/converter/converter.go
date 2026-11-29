@@ -23,8 +23,8 @@ import (
 	"golang.org/x/image/draw"
 	"golang.org/x/image/tiff"
 
-	"compres-foto/internal/codec/ico"
-	"compres-foto/internal/codec/pnm"
+	"pixpress/internal/codec/ico"
+	"pixpress/internal/codec/pnm"
 )
 
 // Options mengatur parameter kompresi, konversi, dan resize gambar.

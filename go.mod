@@ -1,4 +1,4 @@
-module compres-foto
+module pixpress
 
 go 1.26.0
 

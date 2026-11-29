@@ -1,8 +1,8 @@
-# Compres Foto — Image Compressor & Converter (Versi CLI & GUI)
+# PixPress — Image Compressor & Converter (Versi CLI & GUI)
 
 Aplikasi berbasis **Go** (100% tanpa CGo / tanpa DLL eksternal) untuk **compress**, **convert**, dan **resize** foto dalam **2 versi**:
-1. **Versi CLI (`compres-foto-cli.exe`)** — cepat untuk terminal, otomasi, dan batch folder paralel.
-2. **Versi GUI (`compres-foto-gui.exe`)** — antarmuka desktop formal & modern (drag & drop banyak file, pengaturan kualitas/effort/lossless/resize, statistik penghematan, unduh satuan atau sekaligus `.zip`).
+1. **Versi CLI (`pixpress-cli.exe`)** — cepat untuk terminal, otomasi, dan batch folder paralel.
+2. **Versi GUI (`pixpress-gui.exe`)** — antarmuka **Claymorphism + GSAP Motion Parallax** (drag & drop banyak file, pengaturan kualitas/effort/lossless/resize, animasi progress bar, statistik penghematan, unduh satuan atau sekaligus `.zip`, dan auto-updater bawaan).
 
 ## Daftar Lengkap 15 Format Gambar yang Didukung
 
@@ -29,12 +29,13 @@ Aplikasi berbasis **Go** (100% tanpa CGo / tanpa DLL eksternal) untuk **compress
 ## Struktur Proyek
 
 ```text
-compres-foto/
+pixpress/
+├── .github/workflows/release.yml # Auto-build & publish GitHub Releases saat push tag v*
 ├── cmd/
 │   ├── cli/main.go               # Entry point versi CLI
 │   └── gui/
 │       ├── main.go               # Entry point versi GUI (server lokal + jendela desktop)
-│       └── ui/index.html         # Antarmuka GUI formal (tertanam via embed.FS)
+│       └── ui/index.html         # Antarmuka Claymorphism + GSAP Parallax (embed.FS)
 ├── internal/
 │   ├── codec/
 │   │   ├── ico/ico.go            # Pure-Go ICO encoder & decoder
@@ -42,8 +43,10 @@ compres-foto/
 │   ├── converter/
 │   │   ├── formats.go            # Katalog & validasi 15 format gambar
 │   │   └── converter.go          # Engine decode, resize, alpha-flatten, & encode
-│   └── runner/
-│       └── runner.go             # Batch runner paralel untuk CLI
+│   ├── runner/
+│   │   └── runner.go             # Batch runner paralel untuk CLI
+│   └── updater/
+│       └── updater.go            # Auto-updater dari GitHub Releases
 ├── build.ps1                     # Script build otomatis kedua versi (.exe)
 └── go.mod
 ```
@@ -61,51 +64,51 @@ winget install GoLang.Go
 ```
 
 Hasil build:
-- `dist\compres-foto-cli.exe` — Versi CLI
-- `dist\compres-foto-gui.exe` — Versi GUI (dibangun dengan `-H windowsgui` tanpa jendela terminal hitam)
+- `dist\pixpress-cli.exe` — Versi CLI
+- `dist\pixpress-gui.exe` — Versi GUI (dibangun dengan `-H windowsgui` tanpa jendela terminal hitam)
 
 ## Penggunaan Versi CLI
 
 ```powershell
 # Lihat tabel 15 format yang didukung
-.\dist\compres-foto-cli.exe -formats
+.\dist\pixpress-cli.exe -formats
 
 # Kompres 1 foto dengan kualitas 75 (format tetap sama)
-.\dist\compres-foto-cli.exe -i foto.jpg -q 75
+.\dist\pixpress-cli.exe -i foto.jpg -q 75
 
 # Convert PNG ke AVIF (kualitas 65, effort 7)
-.\dist\compres-foto-cli.exe -i gambar.png -f avif -q 65 -effort 7
+.\dist\pixpress-cli.exe -i gambar.png -f avif -q 65 -effort 7
 
 # Convert ke WebP (otomatis deteksi format dari ekstensi -o)
-.\dist\compres-foto-cli.exe -i foto.png -o hasil.webp -q 80
+.\dist\pixpress-cli.exe -i foto.png -o hasil.webp -q 80
 
 # Convert ke JPEG XL (JXL) mode lossless
-.\dist\compres-foto-cli.exe -i foto.png -f jxl -lossless
+.\dist\pixpress-cli.exe -i foto.png -f jxl -lossless
 
 # Convert ke ICO / QOI / TGA / TIFF / PPM / PGM / PBM
-.\dist\compres-foto-cli.exe -i logo.png -f ico
-.\dist\compres-foto-cli.exe -i tekstur.png -f qoi
+.\dist\pixpress-cli.exe -i logo.png -f ico
+.\dist\pixpress-cli.exe -i tekstur.png -f qoi
 
 # Batch convert seluruh folder (+ subfolder) ke AVIF & resize lebar maks 1920px
-.\dist\compres-foto-cli.exe -i .\koleksi-foto -o .\hasil-avif -f avif -q 70 -width 1920 -r
+.\dist\pixpress-cli.exe -i .\koleksi-foto -o .\hasil-avif -f avif -q 70 -width 1920 -r
 ```
 
 ## Penggunaan Versi GUI
 
-Cukup klik ganda `dist\compres-foto-gui.exe` — aplikasi akan langsung membuka jendela desktop mandiri (Edge/Chrome App Mode, atau fallback ke browser default) dengan antarmuka **Claymorphism + GSAP Motion Parallax** yang berjalan lokal di komputer Anda:
+Cukup klik ganda `dist\pixpress-gui.exe` — aplikasi akan langsung membuka jendela desktop mandiri (Edge/Chrome App Mode, atau fallback ke browser default) dengan antarmuka **Claymorphism + GSAP Motion Parallax**:
 - Tarik & lepaskan banyak file gambar sekaligus (mendukung semua 15 format input).
 - Pilih format output dari dropdown berkategori (Modern Web, Standar, Klasik & Desktop, Grafis & Teknis).
 - Atur **Quality**, **Effort**, **Lossless**, **Resize (Max Width/Height)**, dan **Keep Smaller**.
 - Animasi progress bar interaktif dan unduh hasil satuan atau sekaligus dalam 1 file **`.ZIP`**.
-- **Auto-Updater bawaan** (tombol **Cek Update** di header) langsung dari GitHub Releases (`examinis-heaven/compres-foto`).
+- **Auto-Updater bawaan** (tombol **Cek Update** di header) langsung dari GitHub Releases (`examinis-heaven/pixpress`).
 
 ## Fitur Auto-Updater (GitHub Releases)
 
-Kedua versi sudah dilengkapi fitur auto-updater dari repository `examinis-heaven/compres-foto`:
+Kedua versi sudah dilengkapi fitur auto-updater dari repository `examinis-heaven/pixpress`:
 - **CLI:**
   ```powershell
-  .\compres-foto-cli.exe -check-update   # Cek apakah ada versi baru
-  .\compres-foto-cli.exe -update         # Unduh & perbarui binary otomatis
+  .\pixpress-cli.exe -check-update   # Cek apakah ada versi baru
+  .\pixpress-cli.exe -update         # Unduh & perbarui binary otomatis
   ```
 - **GUI:** Klik tombol **Cek Update** di pojok kanan atas, lalu klik **Perbarui Sekarang** jika ada rilis baru.
-- **Rilis Otomatis (GitHub Actions):** Setiap kali Anda push tag versi baru (misal `git tag v0.0.2 && git push origin v0.0.2`), workflow [.github/workflows/release.yml](.github/workflows/release.yml) otomatis mem-build `compres-foto-cli.exe` & `compres-foto-gui.exe` dan memublikasikannya ke GitHub Releases.
+- **Rilis Otomatis (GitHub Actions):** Setiap kali Anda push tag versi baru (misal `git tag v0.0.2 && git push origin v0.0.2`), workflow [.github/workflows/release.yml](.github/workflows/release.yml) otomatis mem-build `pixpress-cli.exe` & `pixpress-gui.exe` dan memublikasikannya ke GitHub Releases.

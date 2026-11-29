@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"compres-foto/internal/converter"
+	"pixpress/internal/converter"
 )
 
 // Config mengatur eksekusi batch atau single-file.
