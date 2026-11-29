@@ -1,0 +1,11 @@
+# Build outputs
+dist/
+*.exe
+*.old
+*.new
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
