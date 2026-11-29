@@ -13,7 +13,7 @@ import (
 	"compres-foto/internal/updater"
 )
 
-const appVersion = "2.0.0"
+const appVersion = "0.0.1"
 
 func main() {
 	updater.CleanupOldBinary()

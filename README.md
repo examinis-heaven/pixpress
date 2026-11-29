@@ -108,4 +108,4 @@ Kedua versi sudah dilengkapi fitur auto-updater dari repository `examinis-heaven
   .\compres-foto-cli.exe -update         # Unduh & perbarui binary otomatis
   ```
 - **GUI:** Klik tombol **Cek Update** di pojok kanan atas, lalu klik **Perbarui Sekarang** jika ada rilis baru.
-- **Rilis Otomatis (GitHub Actions):** Setiap kali Anda push tag versi baru (misal `git tag v2.1.0 && git push origin v2.1.0`), workflow [.github/workflows/release.yml](.github/workflows/release.yml) otomatis mem-build `compres-foto-cli.exe` & `compres-foto-gui.exe` dan memublikasikannya ke GitHub Releases.
+- **Rilis Otomatis (GitHub Actions):** Setiap kali Anda push tag versi baru (misal `git tag v0.0.2 && git push origin v0.0.2`), workflow [.github/workflows/release.yml](.github/workflows/release.yml) otomatis mem-build `compres-foto-cli.exe` & `compres-foto-gui.exe` dan memublikasikannya ke GitHub Releases.
